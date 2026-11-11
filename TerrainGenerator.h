@@ -7,6 +7,8 @@
 #include "stb_image.h"
 #include <unordered_map>
 #include "Texture.h"
+#include <glm/ext/vector_float3.hpp>
+#include <glm/glm.hpp>
 
 class TerrainGenerator {
 public:
@@ -24,6 +26,7 @@ private:
 	float heightMultiplier;
 	float waterLevel;
 	float tileSize = 10;
+	const int vertexComponentCount = 8; // x,y,z,nx,ny,nz,u,v
 
 	float* heightMap=nullptr;
 	float* verticies=nullptr;
@@ -33,6 +36,9 @@ private:
 	const siv::PerlinNoise::seed_type seed;
 	const siv::PerlinNoise perlin;	
 	void BuildMesh();
+	void BuildVertexAttributes(int& vertexCounter, int i, int j);
 	void SetupGPU();
 	void SetupTextures();
+	float HeightAt(int i, int j) const;
+	glm::vec3 NormalAt(int i, int j) const;
 };

@@ -68,9 +68,17 @@ int run(DependencyContainer& dc)
 	Shader terrainShader("shaders/terrain.vert", "shaders/terrain.frag");
 	terrainShader.use();
 	glUniform1i(glGetUniformLocation(terrainShader.id(), "uTexture"), 0);
-    GLint transformLoc = glGetUniformLocation(terrainShader.id(), "uTransform");
-    
 
+    GLint lightDirLoc = glGetUniformLocation(terrainShader.id(), "uLightDir");
+    glm::vec3 lightDir = glm::normalize(glm::vec3(-0.5f, 0.6f, -0.3f));
+    glUniform3fv(lightDirLoc, 1, glm::value_ptr(lightDir));
+
+    GLint lightColorLoc = glGetUniformLocation(terrainShader.id(), "uLightColor");
+    glm::vec3 lightColor = glm::vec3(1.0f, 1.0f, 1.0f);
+    glUniform3fv(lightColorLoc, 1, glm::value_ptr(lightColor));
+
+    GLint transformLoc = glGetUniformLocation(terrainShader.id(), "uTransform");
+	
 	while (!glfwWindowShouldClose(window)) {
 		glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);

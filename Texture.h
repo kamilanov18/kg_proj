@@ -21,11 +21,11 @@ public:
 		stbi_image_free(this->data);
 	}
 	const std::string& GetPath() const { return path; }
-	const int GetWidth() const { return width; }
-	const int GetHeight() const { return height; }
-	const int GetChannels() const { return channels; }
+	int GetWidth() const { return width; }
+	int GetHeight() const { return height; }
+	int GetChannels() const { return channels; }
 	const unsigned char* GetData() const { return data; }
-	const GLuint GetID() const { return id; }
+	GLuint GetID() const { return id; }
 	void Free()
 	{
 		glDeleteTextures(1, &id);
