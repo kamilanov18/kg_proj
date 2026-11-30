@@ -86,28 +86,86 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="DependencyContainer.cpp" />
-    <ClCompile Include="src\main.cpp" />
-    <ClCompile Include="src\shader.cpp" />
+    <ClCompile Include="Camera.cpp" />
+    <ClCompile Include="CloudRenderer.cpp" />
+    <ClCompile Include="Collisions.cpp" />
+    <ClCompile Include="EntityFactory.cpp" />
+    <ClCompile Include="ExplosionRenderer.cpp" />
+    <ClCompile Include="HudRenderer.cpp" />
+    <ClCompile Include="Model.cpp" />
+    <ClCompile Include="Renderer.cpp" />
+    <ClCompile Include="Game.cpp" />
+    <ClCompile Include="JoystickInput.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="MouseAndKeyboardInput.cpp" />
+    <ClCompile Include="Shader.cpp" />
     <ClCompile Include="external\glad\src\glad.c">
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
     </ClCompile>
+    <ClCompile Include="Mesh.cpp" />
+    <ClCompile Include="SkyboxRenderer.cpp" />
     <ClCompile Include="stb_image.cpp" />
+    <ClCompile Include="Systems.cpp" />
     <ClCompile Include="TerrainGenerator.cpp" />
+    <ClCompile Include="tiny_obj_loader.cpp">
+      <!-- The fast_float embedded in tiny_obj_loader.h marks functions constexpr under C++20
+           that call non-constexpr helpers (MSVC C3615). Only this TU compiles that code. -->
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <ClCompile Include="TrailRenderer.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="DependencyContainer.h" />
+    <ClInclude Include="CloudRenderer.h" />
+    <ClInclude Include="Components.h" />
+    <ClInclude Include="EntityFactory.h" />
+    <ClInclude Include="Event.hpp" />
+    <ClInclude Include="ActionManager.h" />
+    <ClInclude Include="Camera.h" />
+    <ClInclude Include="Collisions.h" />
+    <ClInclude Include="ExplosionRenderer.h" />
+    <ClInclude Include="HudRenderer.h" />
+    <ClInclude Include="MeshCache.h" />
+    <ClInclude Include="Model.h" />
+    <ClInclude Include="PointLights.h" />
+    <ClInclude Include="Renderer.h" />
     <ClInclude Include="entt.hpp" />
+    <ClInclude Include="EventList.h" />
+    <ClInclude Include="Game.h" />
+    <ClInclude Include="InputBase.h" />
+    <ClInclude Include="JoystickInput.h" />
+    <ClInclude Include="Mesh.h" />
+    <ClInclude Include="MouseAndKeyboardInput.h" />
     <ClInclude Include="PerlinNoise.hpp" />
-    <ClInclude Include="src\shader.h" />
+    <ClInclude Include="Shader.h" />
+    <ClInclude Include="SkyboxRenderer.h" />
+    <ClInclude Include="SpatialHash.h" />
     <ClInclude Include="stb_image.h" />
+    <ClInclude Include="Systems.h" />
     <ClInclude Include="TerrainGenerator.h" />
     <ClInclude Include="Texture.h" />
+    <ClInclude Include="tiny_obj_loader.h" />
+    <ClInclude Include="TrailRenderer.h" />
     <ClInclude Include="Types.h" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="explosion.frag" />
+    <None Include="explosion.vert" />
+    <None Include="shaders\cloud.frag" />
+    <None Include="shaders\cloud.vert" />
+    <None Include="shaders\explosion.frag" />
+    <None Include="shaders\explosion.vert" />
+    <None Include="shaders\hud.frag" />
+    <None Include="shaders\hud.vert" />
+    <None Include="shaders\model.frag" />
+    <None Include="shaders\model.vert" />
+    <None Include="shaders\ocean.frag" />
+    <None Include="shaders\ocean.vert" />
+    <None Include="shaders\skybox.frag" />
+    <None Include="shaders\skybox.vert" />
     <None Include="shaders\terrain.vert" />
     <None Include="shaders\terrain.frag" />
+    <None Include="shaders\trail.frag" />
+    <None Include="shaders\trail.vert" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

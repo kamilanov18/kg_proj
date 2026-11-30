@@ -1,0 +1,14 @@
+#version 330 core
+
+layout(location = 0) in vec2 aPixel;    
+layout(location = 1) in vec3 aColor;
+
+uniform vec3 uScreenSize;               
+
+out vec3 vColor;
+
+void main()
+{
+    vColor = aColor;
+    gl_Position = vec4(aPixel / uScreenSize.xy * 2.0 - 1.0, 0.0, 1.0);
+}

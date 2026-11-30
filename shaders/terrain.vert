@@ -8,9 +8,11 @@ uniform mat4 uTransform;
 
 out vec2 vTexCoord;
 out vec3 vNormal;
+out vec3 vWorldPos;
 
 void main()
 {
+    vWorldPos = aPos;
     vTexCoord = aTexCoord;
     vNormal = aNormal;
     gl_Position = uTransform * vec4(aPos, 1.0);
