@@ -61,8 +61,10 @@
       <AdditionalDependencies>glfw3.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
-      <Message>Copying shaders next to the executable</Message>
-      <Command>xcopy /Y /I /E /Q "$(ProjectDir)shaders" "$(OutDir)shaders\" &gt;nul</Command>
+      <Message>Copying shaders, models and textures next to the executable</Message>
+      <Command>xcopy /Y /I /E /Q "$(ProjectDir)shaders" "$(OutDir)shaders\" &gt;nul
+xcopy /Y /I /E /Q "$(ProjectDir)models" "$(OutDir)models\" &gt;nul
+xcopy /Y /I /E /Q "$(ProjectDir)textures" "$(OutDir)textures\" &gt;nul</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
